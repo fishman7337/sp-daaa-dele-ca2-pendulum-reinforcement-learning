@@ -11,8 +11,7 @@ def area_under_curve(values: list[float] | np.ndarray) -> float:
     arr = np.asarray(values, dtype=np.float32)
     if arr.size < 2:
         return 0.0
-    trapezoid = getattr(np, "trapezoid", np.trapz)
-    return float(trapezoid(arr, dx=1))
+    return float(np.sum((arr[:-1] + arr[1:]) * 0.5))
 
 
 def auc(values: list[float] | np.ndarray) -> float:
