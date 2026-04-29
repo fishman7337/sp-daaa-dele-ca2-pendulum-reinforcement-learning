@@ -10,7 +10,7 @@ notebooks, tests, CI, security checks, and MLOps documentation.
 This project was completed under Singapore Polytechnic, School of Computing,
 Diploma in Applied AI and Analytics, module ST1504 Deep Learning, CA2 Part B.
 
-- Student: Goh Kun Ming, DAAA Student
+- Students: Goh Kun Ming and Goh Jenson, DAAA Students
 - Academic year: AY25/26, Year 2 Semester 1
 - Lecturer: Gerald Chua Deng Xiang
 
@@ -118,5 +118,4 @@ and CodeQL. See `.github/workflows/`.
 
 ## License
 
-No open-source license has been granted yet. See `LICENSE` for the current
-rights statement.
+This project is licensed under the MIT License. See `LICENSE` for details.

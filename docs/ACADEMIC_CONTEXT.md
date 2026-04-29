@@ -5,7 +5,7 @@ Diploma in Applied AI and Analytics.
 
 - Module: ST1504 Deep Learning
 - Assessment: CA2, Part B
-- Student: Goh Kun Ming, DAAA Student
+- Students: Goh Kun Ming and Goh Jenson, DAAA Students
 - Academic year: AY25/26, Year 2 Semester 1
 - Lecturer: Gerald Chua Deng Xiang
 

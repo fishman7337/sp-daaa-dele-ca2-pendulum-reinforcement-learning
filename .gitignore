@@ -25,21 +25,29 @@ env/
 # Generated ML artifacts
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/README.md
 !artifacts/metrics/
 !artifacts/metrics/.gitkeep
+!artifacts/metrics/README.md
 !artifacts/models/
 !artifacts/models/.gitkeep
+!artifacts/models/README.md
 !artifacts/videos/
 !artifacts/videos/.gitkeep
+!artifacts/videos/README.md
 logs/*
 !logs/.gitkeep
+!logs/README.md
 models/*
 !models/.gitkeep
+!models/README.md
 reports/*
 !reports/.gitkeep
+!reports/README.md
 !reports/figures/
 reports/figures/*
 !reports/figures/.gitkeep
+!reports/figures/README.md
 mlruns/
 wandb/
 tuner_dir/
@@ -47,15 +55,19 @@ tuner_dir/
 # Generated data
 data/*
 !data/.gitkeep
+!data/README.md
 !data/raw/
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/README.md
 !data/processed/
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/README.md
 !data/external/
 data/external/*
 !data/external/.gitkeep
+!data/external/README.md
 
 # Common notebook outputs
 *.h5
