@@ -1,0 +1,2 @@
+# Full experiment runtime dependencies, including RL training and notebooks.
+-e .[rl,notebooks]

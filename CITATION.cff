@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this coursework project, please cite it using this metadata."
+title: "Pendulum DQN MLOps Lab"
+version: "0.1.0"
+date-released: "2026-04-29"
+authors:
+  - family-names: "Goh"
+    given-names: "Kun Ming"
+keywords:
+  - reinforcement learning
+  - deep q-network
+  - pendulum
+  - mlops
+repository-code: "https://github.com/fishman7337/pendulum-reinforcement-learning"

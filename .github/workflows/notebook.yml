@@ -1,0 +1,33 @@
+name: Notebook Integrity
+
+on:
+  pull_request:
+    paths:
+      - "notebooks/**"
+      - "scripts/split_notebook.py"
+      - "scripts/validate_notebooks.py"
+  push:
+    branches: [main]
+    paths:
+      - "notebooks/**"
+      - "scripts/split_notebook.py"
+      - "scripts/validate_notebooks.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate notebook JSON
+        run: python scripts/validate_notebooks.py

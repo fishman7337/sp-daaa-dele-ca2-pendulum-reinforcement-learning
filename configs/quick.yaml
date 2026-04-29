@@ -1,0 +1,25 @@
+environment:
+  name: Pendulum-v1
+  seed: 42
+  action_bins: 21
+  max_episode_steps: 50
+
+agent:
+  variant: dqn
+  gamma: 0.99
+  learning_rate: 0.001
+  hidden_size: 32
+  replay_size: 500
+  min_replay: 32
+  batch_size: 16
+  update_target_every: 5
+
+training:
+  episodes: 3
+  show_every: 1
+  epsilon_start: 1.0
+  epsilon_min: 0.1
+  epsilon_decay: 0.95
+  output_dir: artifacts/runs/quick
+  checkpoint_name: quick_weights.keras
+  history_name: quick_training_history.csv

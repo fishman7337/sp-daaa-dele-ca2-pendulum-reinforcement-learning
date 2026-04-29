@@ -1,0 +1,14 @@
+stages:
+  train_quick:
+    cmd: python scripts/train.py --config configs/quick.yaml
+    deps:
+      - configs/quick.yaml
+      - src/pendulum_dqn
+      - scripts/train.py
+    outs:
+      - artifacts/runs/quick
+  validate_notebooks:
+    cmd: python scripts/validate_notebooks.py
+    deps:
+      - notebooks
+      - scripts/validate_notebooks.py

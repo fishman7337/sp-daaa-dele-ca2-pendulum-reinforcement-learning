@@ -1,0 +1,30 @@
+environment:
+  name: Pendulum-v1
+  seed: 42
+  action_bins: 40
+  max_episode_steps: 200
+
+agent:
+  variant: rainbow
+  gamma: 0.99
+  learning_rate: 0.001
+  hidden_size: 64
+  replay_size: 10000
+  min_replay: 1000
+  batch_size: 32
+  update_target_every: 1
+  n_atoms: 51
+  v_min: -10.0
+  v_max: 10.0
+  priority_alpha: 0.6
+  priority_beta: 0.4
+
+training:
+  episodes: 500
+  show_every: 10
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.995
+  output_dir: artifacts/runs/rainbow
+  checkpoint_name: rainbow_weights.keras
+  history_name: rainbow_training_history.csv

@@ -1,0 +1,8 @@
+title = "Pendulum DQN Control Lab Gitleaks Config"
+
+[allowlist]
+description = "Allow educational placeholders only."
+regexes = [
+  '''PENDULUM_[A-Z_]+=.*''',
+  '''MLFLOW_TRACKING_URI=.*''',
+]
