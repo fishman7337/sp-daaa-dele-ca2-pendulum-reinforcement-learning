@@ -26,5 +26,5 @@ training:
   epsilon_min: 0.05
   epsilon_decay: 0.995
   output_dir: artifacts/runs/rainbow
-  checkpoint_name: rainbow_weights.keras
+  checkpoint_name: rainbow.weights.h5
   history_name: rainbow_training_history.csv

@@ -26,5 +26,5 @@ training:
   epsilon_min: 0.05
   epsilon_decay: 0.995
   output_dir: artifacts/runs/default
-  checkpoint_name: best_weights.keras
+  checkpoint_name: best.weights.h5
   history_name: training_history.csv

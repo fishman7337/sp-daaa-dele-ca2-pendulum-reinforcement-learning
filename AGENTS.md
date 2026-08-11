@@ -30,8 +30,25 @@ Run commands from the repository root. Use a clean environment when dependency o
 
 ### Standard development gate
 
-```text
+Create the environment, then activate it before installing any package. On
+Windows PowerShell:
+
+```powershell
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+On POSIX shells:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+With `.venv` active, run:
+
+```text
+python -m pip install --upgrade pip "setuptools>=83"
 python -m pip install -e ".[dev]"
 python -m ruff check .
 python -m ruff format --check .
@@ -54,6 +71,7 @@ Also run `git diff --check`. Record exactly which commands ran, their outcomes, 
 ### Conditional or integration setup
 
 - Install RL and notebook dependencies with `python -m pip install -e ".[rl,notebooks]"` only for training, evaluation, or notebook work.
+- For deeply nested Windows checkouts, enable long-path support or create the RL virtual environment at a short filesystem path before installing TensorFlow.
 - Use `configs/quick.yaml` for bounded smoke work; coursework-scale training is explicitly opt-in.
 
 ## Managed artifacts and data

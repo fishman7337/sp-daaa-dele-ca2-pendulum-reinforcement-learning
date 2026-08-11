@@ -20,7 +20,7 @@
 
 Ignored by default:
 
-- model checkpoints: `*.h5`, `*.keras`, `models/`
+- model checkpoints: `*.weights.h5`, `models/`
 - videos: `*.mp4`, `*.gif`
 - tuner outputs: `tuner_dir/`
 - local experiment stores: `mlruns/`, `wandb/`, `artifacts/`, `logs/`

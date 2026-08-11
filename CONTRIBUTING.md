@@ -10,8 +10,25 @@ Thank you for improving this project. Contributions should be focused, reproduci
 
 Typical setup and quality commands are:
 
-```text
+Create the environment, then activate it before installing any package. On
+Windows PowerShell:
+
+```powershell
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+On POSIX shells:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+With `.venv` active, run:
+
+```text
+python -m pip install --upgrade pip "setuptools>=83"
 python -m pip install -e ".[dev]"
 python -m ruff check .
 python -m ruff format --check .
@@ -19,7 +36,7 @@ python -m pytest
 python -m compileall scripts src tests
 ```
 
-On Windows, activate a Python environment with `.venv\Scripts\Activate.ps1`; on POSIX shells use `source .venv/bin/activate`. The GitHub Actions workflow remains the authoritative cross-platform gate.
+The GitHub Actions workflow remains the authoritative cross-platform gate.
 
 ### Repository-specific CI-equivalent checks
 

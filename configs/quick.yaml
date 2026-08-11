@@ -21,5 +21,5 @@ training:
   epsilon_min: 0.1
   epsilon_decay: 0.95
   output_dir: artifacts/runs/quick
-  checkpoint_name: quick_weights.keras
+  checkpoint_name: quick.weights.h5
   history_name: quick_training_history.csv

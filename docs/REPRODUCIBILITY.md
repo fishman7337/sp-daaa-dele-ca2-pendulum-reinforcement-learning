@@ -8,9 +8,13 @@ for core package tests, but TensorFlow availability can vary by platform.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+python -m pip install --upgrade pip "setuptools>=83"
 python -m pip install -e ".[dev,rl]"
 ```
+
+If a deeply nested Windows checkout causes TensorFlow installation to fail with
+a long-path error, enable Windows long-path support or place the virtual
+environment at a short location such as `C:\venvs\pendulum-dqn`.
 
 ## Seeds
 

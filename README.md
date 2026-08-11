@@ -11,7 +11,7 @@ notebooks, tests, CI, security checks, and MLOps documentation.
 | --- | --- |
 | Algorithm variants | **4 DQN variants** are implemented and documented for Pendulum-v1. |
 | Action representation | Continuous torque is mapped into explicit discrete action bins for DQN compatibility. |
-| Verification | **24 tests** pass on Python 3.10–3.12 with **84.74%** measured coverage; seven notebooks contain zero stored errors. |
+| Verification | **25 tests** pass with **84.91%** measured coverage on Python 3.11; the previously published matrix also passed on Python 3.10–3.12, and seven notebooks contain zero stored errors. |
 
 The qualitative outcome is a testable reinforcement-learning comparison with environment wrappers, replay, agents, and notebook validation. Reward superiority, optimisation gains, and generalisation remain experiment claims until seeded result artifacts are pinned.
 
@@ -61,7 +61,7 @@ Diploma in Applied AI and Analytics, module ST1504 Deep Learning, CA2 Part B.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+python -m pip install --upgrade pip "setuptools>=83"
 python -m pip install -e ".[dev,security]"
 pytest
 ```
@@ -74,6 +74,11 @@ python -m pip install -e ".[rl,notebooks]"
 python scripts/train.py --config configs/quick.yaml --dry-run
 python scripts/train.py --config configs/quick.yaml
 ```
+
+On Windows, TensorFlow's bundled headers can exceed the legacy path limit when
+the repository is nested deeply. Enable Windows long-path support or create the
+training virtual environment at a short location such as
+`C:\venvs\pendulum-dqn`, while continuing to run commands from this repository.
 
 The `quick.yaml` config is intentionally small for smoke tests. Use
 `configs/default.yaml` for the coursework-scale setup.

@@ -70,8 +70,13 @@ class TrainingConfig:
     epsilon_min: float = 0.05
     epsilon_decay: float = 0.995
     output_dir: str = "artifacts/runs/default"
-    checkpoint_name: str = "best_weights.keras"
+    checkpoint_name: str = "best.weights.h5"
     history_name: str = "training_history.csv"
+
+    def __post_init__(self) -> None:
+        """Reject checkpoint names that current Keras cannot save as weights."""
+        if not self.checkpoint_name.endswith(".weights.h5"):
+            raise ValueError("checkpoint_name must end with '.weights.h5'")
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any] | None) -> TrainingConfig:
