@@ -24,7 +24,6 @@ def _import_gym() -> Any:
 
 def make_env(env_name: str = "Pendulum-v1", render_mode: str | None = None, **kwargs: Any) -> Any:
     """Create a Pendulum environment with Gymnasium-first compatibility."""
-
     gym = _import_gym()
     if render_mode is not None:
         kwargs = {**kwargs, "render_mode": render_mode}
@@ -37,7 +36,6 @@ def make_env(env_name: str = "Pendulum-v1", render_mode: str | None = None, **kw
 
 def reset_env(env: Any, seed: int | None = None) -> np.ndarray:
     """Return only the observation from either Gymnasium or legacy Gym reset."""
-
     if seed is None:
         result = env.reset()
     else:
@@ -54,7 +52,6 @@ def reset_env(env: Any, seed: int | None = None) -> np.ndarray:
 
 def step_env(env: Any, action: np.ndarray) -> tuple[np.ndarray, float, bool, dict[str, Any]]:
     """Normalize Gymnasium and legacy Gym step return signatures."""
-
     result = env.step(action)
     if len(result) == 5:
         observation, reward, terminated, truncated, info = result

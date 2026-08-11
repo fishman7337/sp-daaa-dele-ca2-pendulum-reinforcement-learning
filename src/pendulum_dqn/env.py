@@ -25,7 +25,6 @@ def make_env(
     env_id: str = "Pendulum-v1", render_mode: str | None = None, seed: int | None = None
 ) -> Any:
     """Create a Pendulum environment and seed it when requested."""
-
     gym = _load_gym()
     kwargs: dict[str, Any] = {}
     if render_mode is not None:
@@ -43,7 +42,6 @@ def make_env(
 
 def reset_env(env: Any, seed: int | None = None) -> np.ndarray:
     """Reset an environment across old and new Gym APIs."""
-
     try:
         result = env.reset(seed=seed) if seed is not None else env.reset()
     except TypeError:
@@ -57,7 +55,6 @@ def reset_env(env: Any, seed: int | None = None) -> np.ndarray:
 
 def step_env(env: Any, action: np.ndarray) -> tuple[np.ndarray, float, bool, dict[str, Any]]:
     """Step an environment across old and new Gym APIs."""
-
     result = env.step(action)
     if len(result) == 5:
         observation, reward, terminated, truncated, info = result

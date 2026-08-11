@@ -37,7 +37,6 @@ def create_tuner(
     project_name: str | None = None,
 ) -> Any:
     """Create a Keras Tuner that scores agents by recent mean return."""
-
     kt = _require_keras_tuner()
     agent_class = TUNABLE_AGENTS[agent_kind]
     project = project_name or f"{agent_kind}-tuning"

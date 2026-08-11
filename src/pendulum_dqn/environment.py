@@ -10,7 +10,6 @@ import numpy as np
 
 def seed_everything(seed: int) -> None:
     """Seed Python, NumPy, and TensorFlow when available."""
-
     random.seed(seed)
     np.random.seed(seed)
     try:
@@ -25,7 +24,6 @@ def make_env(
     name: str = "Pendulum-v1", seed: int | None = None, render_mode: str | None = None
 ) -> Any:
     """Create a Gymnasium or Gym environment with API compatibility."""
-
     gym = _require_gym()
     kwargs: dict[str, Any] = {}
     if render_mode is not None:
@@ -40,7 +38,6 @@ def make_env(
 
 def reset_env(env: Any, seed: int | None = None) -> tuple[np.ndarray, dict[str, Any]]:
     """Reset an environment across Gymnasium and legacy Gym APIs."""
-
     try:
         result = env.reset(seed=seed) if seed is not None else env.reset()
     except TypeError:
@@ -54,7 +51,6 @@ def reset_env(env: Any, seed: int | None = None) -> tuple[np.ndarray, dict[str, 
 
 def step_env(env: Any, action: np.ndarray) -> tuple[np.ndarray, float, bool, dict[str, Any]]:
     """Step an environment across Gymnasium and legacy Gym APIs."""
-
     result = env.step(action)
     if len(result) == 5:
         state, reward, terminated, truncated, info = result

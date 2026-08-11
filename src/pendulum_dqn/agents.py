@@ -20,6 +20,8 @@ from pendulum_dqn.spaces import PendulumActionSpace
 
 @dataclass
 class TrainMetrics:
+    """Record the loss and replay-buffer size from one training step."""
+
     loss: float
     replay_size: int
 
@@ -34,6 +36,13 @@ class DQNAgent:
         *,
         dueling: bool = False,
     ) -> None:
+        """Initialize networks, optimizer, action space, and replay buffer.
+
+        Args:
+            env_config: Pendulum environment configuration.
+            agent_config: DQN hyperparameters.
+            dueling: Build dueling value and advantage streams when ``True``.
+        """
         self.tf = require_tensorflow()
         self.env_config = env_config or EnvironmentConfig()
         self.config = agent_config or AgentConfig()
@@ -49,6 +58,7 @@ class DQNAgent:
         self.sync_target()
 
     def sync_target(self) -> None:
+        """Copy online-network weights into the target network."""
         self.target.set_weights(self.main.get_weights())
 
     def select_action(
@@ -57,6 +67,16 @@ class DQNAgent:
         epsilon: float = 0.0,
         rng: np.random.Generator | None = None,
     ) -> tuple[int, float]:
+        """Select an epsilon-greedy action.
+
+        Args:
+            state: Current Pendulum observation.
+            epsilon: Probability of choosing a random action.
+            rng: Optional random-number generator for reproducibility.
+
+        Returns:
+            The discrete action index and corresponding continuous torque.
+        """
         rng = rng or np.random.default_rng()
         if rng.random() < epsilon:
             action_index = int(rng.integers(0, self.n_actions))
@@ -65,10 +85,12 @@ class DQNAgent:
         return action_index, self.action_space.index_to_torque(action_index)
 
     def q_values(self, state: np.ndarray) -> np.ndarray:
+        """Predict action values for one observation."""
         state_batch = np.asarray(state, dtype=np.float32).reshape(1, -1)
         return self.main(state_batch, training=False).numpy()[0]
 
     def store_transition(self, transition: Transition) -> None:
+        """Normalize and append one transition to uniform replay."""
         state, action, reward, next_state, done = transition
         self.replay.append(
             (
@@ -81,6 +103,14 @@ class DQNAgent:
         )
 
     def train_step(self, episode_done: bool = False) -> TrainMetrics | None:
+        """Update the online network from one replay batch.
+
+        Args:
+            episode_done: Force a target-network synchronization after the update.
+
+        Returns:
+            Training metrics, or ``None`` until replay contains enough samples.
+        """
         if len(self.replay) < self.config.min_replay:
             return None
 
@@ -125,6 +155,12 @@ class DuelingDQNAgent(DQNAgent):
         env_config: EnvironmentConfig | None = None,
         agent_config: AgentConfig | None = None,
     ) -> None:
+        """Initialize a DQN agent with a dueling network architecture.
+
+        Args:
+            env_config: Pendulum environment configuration.
+            agent_config: DQN hyperparameters.
+        """
         super().__init__(
             env_config or EnvironmentConfig(),
             agent_config or AgentConfig(variant="dueling"),
@@ -140,6 +176,12 @@ class RainbowDQNAgent:
         env_config: EnvironmentConfig | None = None,
         agent_config: AgentConfig | None = None,
     ) -> None:
+        """Initialize Rainbow networks and prioritized replay.
+
+        Args:
+            env_config: Pendulum environment configuration.
+            agent_config: Rainbow hyperparameters.
+        """
         self.tf = require_tensorflow()
         self.env_config = env_config or EnvironmentConfig()
         self.config = agent_config or AgentConfig(variant="rainbow")
@@ -173,6 +215,7 @@ class RainbowDQNAgent:
         self.sync_target()
 
     def sync_target(self) -> None:
+        """Copy online-network weights into the target network."""
         self.target.set_weights(self.main.get_weights())
 
     def select_action(
@@ -181,6 +224,16 @@ class RainbowDQNAgent:
         epsilon: float = 0.0,
         rng: np.random.Generator | None = None,
     ) -> tuple[int, float]:
+        """Select an epsilon-greedy action from distributional values.
+
+        Args:
+            state: Current Pendulum observation.
+            epsilon: Probability of choosing a random action.
+            rng: Optional random-number generator for reproducibility.
+
+        Returns:
+            The discrete action index and corresponding continuous torque.
+        """
         rng = rng or np.random.default_rng()
         if rng.random() < epsilon:
             action_index = int(rng.integers(0, self.n_actions))
@@ -189,6 +242,7 @@ class RainbowDQNAgent:
         return action_index, self.action_space.index_to_torque(action_index)
 
     def q_values(self, state: np.ndarray) -> np.ndarray:
+        """Calculate expected action values from categorical distributions."""
         state_batch = np.asarray(state, dtype=np.float32).reshape(1, -1)
         logits = self.main(state_batch, training=False)
         logits = self.tf.reshape(logits, [-1, self.n_actions, self.n_atoms])
@@ -196,6 +250,7 @@ class RainbowDQNAgent:
         return self.tf.reduce_sum(probabilities * self.support, axis=2).numpy()[0]
 
     def store_transition(self, transition: Transition) -> None:
+        """Normalize and append one transition to prioritized replay."""
         state, action, reward, next_state, done = transition
         self.replay.add(
             (
@@ -208,6 +263,14 @@ class RainbowDQNAgent:
         )
 
     def train_step(self, episode_done: bool = False) -> TrainMetrics | None:
+        """Update the Rainbow network from prioritized replay.
+
+        Args:
+            episode_done: Force a target-network synchronization after the update.
+
+        Returns:
+            Training metrics, or ``None`` until replay contains enough samples.
+        """
         if len(self.replay) < self.config.min_replay:
             return None
 
@@ -290,6 +353,18 @@ class RainbowDQNAgent:
 
 
 def build_agent(env_config: EnvironmentConfig, agent_config: AgentConfig):
+    """Build the configured DQN-family agent.
+
+    Args:
+        env_config: Pendulum environment configuration.
+        agent_config: Agent hyperparameters and variant name.
+
+    Returns:
+        An initialized DQN-family agent.
+
+    Raises:
+        ValueError: If the configured variant is unsupported.
+    """
     variant = agent_config.variant.lower()
     if variant in {"dqn", "standard"}:
         return DQNAgent(env_config, agent_config)

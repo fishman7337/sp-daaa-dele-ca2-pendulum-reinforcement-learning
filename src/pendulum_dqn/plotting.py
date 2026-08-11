@@ -7,7 +7,6 @@ from pathlib import Path
 
 def plot_learning_curve(histories: dict[str, list[float]], output_path: str | Path) -> None:
     """Plot one or more reward histories to a PNG file."""
-
     import matplotlib.pyplot as plt
 
     target = Path(output_path)

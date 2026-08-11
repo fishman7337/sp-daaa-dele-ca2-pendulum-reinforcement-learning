@@ -8,6 +8,14 @@ import numpy as np
 
 
 def require_tensorflow() -> Any:
+    """Import TensorFlow or raise an installation-focused error.
+
+    Returns:
+        The imported TensorFlow module.
+
+    Raises:
+        RuntimeError: If TensorFlow is unavailable.
+    """
     try:
         import tensorflow as tf
 
@@ -26,7 +34,6 @@ def build_q_network(
     name: str = "DQN",
 ):
     """Build the feed-forward Q-network used by the original notebook."""
-
     tf = require_tensorflow()
     inputs = tf.keras.Input(shape=(input_shape,), name="state")
     x = tf.keras.layers.Dense(hidden_size, activation="relu", name="hidden_1")(inputs)
@@ -42,7 +49,6 @@ def build_dueling_q_network(
     name: str = "DuelingDQN",
 ):
     """Build a dueling Q-network with value and advantage streams."""
-
     tf = require_tensorflow()
     inputs = tf.keras.Input(shape=(input_shape,), name="state")
     x = tf.keras.layers.Dense(hidden_size, activation="relu", name="hidden_1")(inputs)
@@ -67,7 +73,6 @@ def build_distributional_dueling_network(
     name: str = "RainbowDQN",
 ):
     """Build a NoisyNet distributional dueling network."""
-
     tf = require_tensorflow()
 
     class NoisyDense(tf.keras.layers.Layer):
@@ -135,7 +140,6 @@ def build_distributional_dueling_network(
 
 def atom_support(v_min: float = -10.0, v_max: float = 10.0, n_atoms: int = 51) -> np.ndarray:
     """Return the fixed categorical support used by C51-style agents."""
-
     if n_atoms < 2:
         raise ValueError("Distributional DQN requires at least two atoms.")
     if v_min >= v_max:

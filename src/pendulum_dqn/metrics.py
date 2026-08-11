@@ -7,7 +7,6 @@ import numpy as np
 
 def area_under_curve(values: list[float] | np.ndarray) -> float:
     """Area under a reward curve using unit episode spacing."""
-
     arr = np.asarray(values, dtype=np.float32)
     if arr.size < 2:
         return 0.0
@@ -16,13 +15,11 @@ def area_under_curve(values: list[float] | np.ndarray) -> float:
 
 def auc(values: list[float] | np.ndarray) -> float:
     """Backward-compatible alias for `area_under_curve`."""
-
     return area_under_curve(values)
 
 
 def moving_average(values: list[float] | np.ndarray, window: int = 10) -> np.ndarray:
     """Compute a trailing moving average with partial windows during warm-up."""
-
     if window <= 0:
         raise ValueError("window must be positive.")
 
@@ -38,7 +35,6 @@ def moving_average(values: list[float] | np.ndarray, window: int = 10) -> np.nda
 
 def summarize_rewards(values: list[float] | np.ndarray, final_k: int = 20) -> dict[str, float]:
     """Summarize an episode reward series for model comparison."""
-
     if final_k <= 0:
         raise ValueError("final_k must be positive.")
 
@@ -64,5 +60,4 @@ def summarize_rewards(values: list[float] | np.ndarray, final_k: int = 20) -> di
 
 def summarise_rewards(values: list[float] | np.ndarray, final_k: int = 20) -> dict[str, float]:
     """British-English alias for `summarize_rewards`."""
-
     return summarize_rewards(values, final_k=final_k)

@@ -26,10 +26,29 @@ SECTIONS: tuple[tuple[str, int, int], ...] = (
 
 
 def load_notebook(path: Path) -> dict[str, Any]:
+    """Load a notebook JSON document.
+
+    Args:
+        path: Notebook path.
+
+    Returns:
+        Parsed notebook mapping.
+    """
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def build_section_notebooks(source_notebook: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Split the source notebook into configured cell ranges.
+
+    Args:
+        source_notebook: Parsed source notebook.
+
+    Returns:
+        Section names mapped to standalone notebook documents.
+
+    Raises:
+        ValueError: If the source cell count differs from the recorded split plan.
+    """
     cells = source_notebook.get("cells", [])
     expected_cells = SECTIONS[-1][2]
     if len(cells) != expected_cells:
@@ -48,6 +67,12 @@ def build_section_notebooks(source_notebook: dict[str, Any]) -> dict[str, dict[s
 
 
 def write_section_notebooks(notebooks: dict[str, dict[str, Any]], output_dir: Path) -> None:
+    """Write generated section notebooks to disk.
+
+    Args:
+        notebooks: Section names mapped to notebook documents.
+        output_dir: Destination directory.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
     for name, notebook in notebooks.items():
         path = output_dir / f"{name}.ipynb"
@@ -55,6 +80,15 @@ def write_section_notebooks(notebooks: dict[str, dict[str, Any]], output_dir: Pa
 
 
 def check_section_notebooks(notebooks: dict[str, dict[str, Any]], output_dir: Path) -> None:
+    """Verify generated section notebooks against expected source cells.
+
+    Args:
+        notebooks: Expected section notebooks.
+        output_dir: Directory containing committed section notebooks.
+
+    Raises:
+        SystemExit: If a section is missing or its cells differ.
+    """
     missing: list[Path] = []
     mismatched: list[Path] = []
 
@@ -77,6 +111,7 @@ def check_section_notebooks(notebooks: dict[str, dict[str, Any]], output_dir: Pa
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse notebook splitting and verification arguments."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
@@ -89,6 +124,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Generate or verify the configured section notebooks."""
     args = parse_args()
     source_notebook = load_notebook(args.source)
     notebooks = build_section_notebooks(source_notebook)

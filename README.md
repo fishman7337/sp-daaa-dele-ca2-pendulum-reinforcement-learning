@@ -5,6 +5,16 @@ Deep Q-Network variants. The original Singapore Polytechnic coursework notebook
 is preserved unchanged, and the repo now includes a reusable Python package, split
 notebooks, tests, CI, security checks, and MLOps documentation.
 
+## Evidence and interpretation
+
+| Evidence-backed measure | Current repository evidence |
+| --- | --- |
+| Algorithm variants | **4 DQN variants** are implemented and documented for Pendulum-v1. |
+| Action representation | Continuous torque is mapped into explicit discrete action bins for DQN compatibility. |
+| Verification | **24 tests** pass on Python 3.10–3.12 with **84.74%** measured coverage; seven notebooks contain zero stored errors. |
+
+The qualitative outcome is a testable reinforcement-learning comparison with environment wrappers, replay, agents, and notebook validation. Reward superiority, optimisation gains, and generalisation remain experiment claims until seeded result artifacts are pinned.
+
 ## Academic Context
 
 This project was completed under Singapore Polytechnic, School of Computing,

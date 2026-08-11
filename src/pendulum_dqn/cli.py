@@ -11,6 +11,11 @@ from pendulum_dqn.training import train_agent
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the Pendulum experiment command-line parser.
+
+    Returns:
+        A parser configured with the supported experiment commands.
+    """
     parser = argparse.ArgumentParser(description="Pendulum DQN experiment runner")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -24,6 +29,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the Pendulum experiment command-line interface.
+
+    Args:
+        argv: Command-line arguments without the executable name. Uses
+            ``sys.argv`` when omitted.
+
+    Returns:
+        A process exit code.
+    """
     parser = build_parser()
     args = parser.parse_args(argv)
 
