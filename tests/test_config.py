@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from pendulum_dqn.config import (
     AgentConfig,
     EnvironmentConfig,
@@ -47,3 +49,8 @@ def test_save_and_load_config(tmp_path: Path):
     loaded = load_config(path)
 
     assert loaded == expected
+
+
+def test_training_config_rejects_incompatible_checkpoint_suffix():
+    with pytest.raises(ValueError, match=r"\.weights\.h5"):
+        TrainingConfig(checkpoint_name="legacy_weights.keras")

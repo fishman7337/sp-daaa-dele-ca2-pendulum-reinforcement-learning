@@ -9,6 +9,14 @@ from split_notebook import DEFAULT_OUTPUT, DEFAULT_SOURCE, SECTIONS, load_notebo
 
 
 def collect_split_cells(output_dir: Path) -> list[dict]:
+    """Collect cells from every configured section notebook in order.
+
+    Args:
+        output_dir: Directory containing section notebooks.
+
+    Returns:
+        Reconstructed notebook cells.
+    """
     cells: list[dict] = []
     for name, _start, _end in SECTIONS:
         notebook = load_notebook(output_dir / f"{name}.ipynb")
@@ -17,6 +25,7 @@ def collect_split_cells(output_dir: Path) -> list[dict]:
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse notebook reconstruction-validation arguments."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
@@ -29,6 +38,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Verify that split notebooks reconstruct the original cell sequence."""
     args = parse_args()
     source_cells = load_notebook(args.source).get("cells", [])
     split_cells = collect_split_cells(args.output_dir)

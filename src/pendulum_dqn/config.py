@@ -18,6 +18,14 @@ class EnvironmentConfig:
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any] | None) -> EnvironmentConfig:
+        """Create an environment configuration from known mapping keys.
+
+        Args:
+            data: Configuration values, or ``None`` to use defaults.
+
+        Returns:
+            A validated environment configuration.
+        """
         return _from_mapping(cls, data)
 
 
@@ -41,6 +49,14 @@ class AgentConfig:
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any] | None) -> AgentConfig:
+        """Create an agent configuration from known mapping keys.
+
+        Args:
+            data: Configuration values, or ``None`` to use defaults.
+
+        Returns:
+            A validated agent configuration.
+        """
         return _from_mapping(cls, data)
 
 
@@ -54,11 +70,24 @@ class TrainingConfig:
     epsilon_min: float = 0.05
     epsilon_decay: float = 0.995
     output_dir: str = "artifacts/runs/default"
-    checkpoint_name: str = "best_weights.keras"
+    checkpoint_name: str = "best.weights.h5"
     history_name: str = "training_history.csv"
+
+    def __post_init__(self) -> None:
+        """Reject checkpoint names that current Keras cannot save as weights."""
+        if not self.checkpoint_name.endswith(".weights.h5"):
+            raise ValueError("checkpoint_name must end with '.weights.h5'")
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any] | None) -> TrainingConfig:
+        """Create a training configuration from known mapping keys.
+
+        Args:
+            data: Configuration values, or ``None`` to use defaults.
+
+        Returns:
+            A validated training configuration.
+        """
         return _from_mapping(cls, data)
 
 
@@ -72,6 +101,14 @@ class ProjectConfig:
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any] | None) -> ProjectConfig:
+        """Create a project configuration from a nested mapping.
+
+        Args:
+            data: Nested environment, agent, and training configuration.
+
+        Returns:
+            A complete project configuration with defaults filled in.
+        """
         data = data or {}
         return cls(
             environment=EnvironmentConfig.from_mapping(data.get("environment")),
@@ -80,6 +117,7 @@ class ProjectConfig:
         )
 
     def to_dict(self) -> dict[str, Any]:
+        """Return a serializable representation of the configuration."""
         return asdict(self)
 
 
@@ -92,7 +130,6 @@ def _from_mapping(cls: type[Any], data: dict[str, Any] | None) -> Any:
 
 def load_config(path: str | Path) -> ProjectConfig:
     """Load a YAML config into typed dataclasses."""
-
     yaml = _require_yaml()
     with Path(path).open("r", encoding="utf-8") as handle:
         data = yaml.safe_load(handle) or {}
@@ -101,7 +138,6 @@ def load_config(path: str | Path) -> ProjectConfig:
 
 def save_config(config: ProjectConfig, path: str | Path) -> None:
     """Write a typed config as YAML."""
-
     yaml = _require_yaml()
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)

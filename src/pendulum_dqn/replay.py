@@ -12,6 +12,8 @@ import numpy as np
 
 @dataclass(frozen=True)
 class Transition:
+    """Represent one state transition stored for replay."""
+
     state: Any
     action: int
     reward: float
@@ -19,6 +21,7 @@ class Transition:
     done: bool
 
     def __iter__(self) -> Iterator[Any]:
+        """Yield transition fields in replay-tuple order."""
         yield self.state
         yield self.action
         yield self.reward
@@ -38,6 +41,16 @@ class ReplayBuffer:
         seed: int | None = None,
         rng: np.random.Generator | None = None,
     ) -> None:
+        """Initialize a bounded uniform replay buffer.
+
+        Args:
+            capacity: Maximum number of retained transitions.
+            seed: Seed used when constructing the default generator.
+            rng: Optional caller-provided random-number generator.
+
+        Raises:
+            ValueError: If ``capacity`` is not positive.
+        """
         if capacity <= 0:
             raise ValueError("Replay buffer capacity must be positive.")
         self.capacity = int(capacity)
@@ -45,11 +58,23 @@ class ReplayBuffer:
         self._rng = rng or np.random.default_rng(seed)
 
     def add(self, transition: TransitionLike) -> None:
+        """Append a transition, evicting the oldest item when full."""
         self._storage.append(transition)
 
     append = add
 
     def sample(self, batch_size: int) -> list[TransitionLike]:
+        """Sample distinct transitions uniformly.
+
+        Args:
+            batch_size: Number of transitions to sample.
+
+        Returns:
+            Uniformly sampled transitions.
+
+        Raises:
+            ValueError: If the requested batch size is invalid or too large.
+        """
         if batch_size <= 0:
             raise ValueError("Batch size must be positive.")
         if batch_size > len(self._storage):
@@ -59,12 +84,15 @@ class ReplayBuffer:
         return [values[int(index)] for index in indices]
 
     def clear(self) -> None:
+        """Remove every stored transition."""
         self._storage.clear()
 
     def __len__(self) -> int:
+        """Return the number of stored transitions."""
         return len(self._storage)
 
     def __iter__(self) -> Iterator[TransitionLike]:
+        """Iterate over transitions from oldest to newest."""
         return iter(self._storage)
 
 
@@ -79,6 +107,18 @@ class PrioritizedReplayBuffer:
         rng: np.random.Generator | None = None,
         epsilon: float = 1e-6,
     ) -> None:
+        """Initialize proportional prioritized replay storage.
+
+        Args:
+            capacity: Maximum number of retained transitions.
+            alpha: Strength of priority-based sampling.
+            seed: Seed used when constructing the default generator.
+            rng: Optional caller-provided random-number generator.
+            epsilon: Positive floor added to priorities.
+
+        Raises:
+            ValueError: If capacity, alpha, or epsilon is invalid.
+        """
         if capacity <= 0:
             raise ValueError("Prioritized replay capacity must be positive.")
         if alpha < 0:
@@ -97,9 +137,11 @@ class PrioritizedReplayBuffer:
 
     @property
     def priorities(self) -> np.ndarray:
+        """Return a copy of active transition priorities."""
         return self._priorities[: self._size].copy()
 
     def add(self, transition: TransitionLike, priority: float | None = None) -> None:
+        """Add a transition with an explicit or current maximum priority."""
         max_priority = float(self.priorities.max()) if self._size else 1.0
         priority_value = max_priority if priority is None else max(float(priority), self.epsilon)
         self._storage[self._position] = transition
@@ -112,6 +154,18 @@ class PrioritizedReplayBuffer:
     def sample(
         self, batch_size: int, beta: float = 0.4
     ) -> tuple[list[TransitionLike], np.ndarray, np.ndarray]:
+        """Sample transitions and normalized importance weights.
+
+        Args:
+            batch_size: Number of transitions to sample.
+            beta: Importance-sampling correction strength in ``[0, 1]``.
+
+        Returns:
+            Sampled transitions, storage indices, and float32 importance weights.
+
+        Raises:
+            ValueError: If the buffer is empty or an argument is invalid.
+        """
         if batch_size <= 0:
             raise ValueError("Batch size must be positive.")
         if self._size == 0:
@@ -130,6 +184,16 @@ class PrioritizedReplayBuffer:
         return transitions, indices.astype(np.int64), weights.astype(np.float32)  # type: ignore[return-value]
 
     def update_priorities(self, indices: np.ndarray, priorities: np.ndarray) -> None:
+        """Replace priorities for sampled storage indices.
+
+        Args:
+            indices: Replay-buffer indices to update.
+            priorities: Positive finite priority values.
+
+        Raises:
+            IndexError: If an index is outside active storage.
+            ValueError: If array lengths differ or a priority is invalid.
+        """
         if len(indices) != len(priorities):
             raise ValueError("Indices and priorities must have the same length.")
         for index, priority in zip(indices, priorities, strict=True):
@@ -141,8 +205,8 @@ class PrioritizedReplayBuffer:
 
     def update(self, indices: np.ndarray, priorities: np.ndarray) -> None:
         """Backward-compatible alias for `update_priorities`."""
-
         self.update_priorities(indices, priorities)
 
     def __len__(self) -> int:
+        """Return the number of active transitions."""
         return self._size

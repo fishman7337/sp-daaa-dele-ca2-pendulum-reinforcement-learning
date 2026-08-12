@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 
 def main() -> int:
+    """Validate evaluation arguments and explain the explicit loading workflow."""
     parser = argparse.ArgumentParser(description="Evaluate a trained Pendulum DQN checkpoint")
     parser.add_argument("--checkpoint", required=True, help="Path to model weights")
     parser.add_argument("--config", default="configs/default.yaml", help="Path to YAML config")
